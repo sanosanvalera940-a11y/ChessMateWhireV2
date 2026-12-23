@@ -12,8 +12,17 @@ class OverlayView(ctx: Context) : View(ctx) {
         style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND
     }
     private val head = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xCC00FF66.toInt() }
+    private val txt = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = 0xFF00FF66.toInt(); textSize = 60f; typeface = Typeface.DEFAULT_BOLD
+    }
 
     fun setMove(m: String) { move = m; invalidate() }
+
+    private fun pieceLetter(p: Char): String = when (p) {
+        'P' -> "♙"; 'N' -> "♘"; 'B' -> "♗"; 'R' -> "♖"; 'Q' -> "♕"; 'K' -> "♔"
+        'p' -> "♟"; 'n' -> "♞"; 'b' -> "♝"; 'r' -> "♜"; 'q' -> "♛"; 'k' -> "♚"
+        else -> ""
+    }
 
     override fun onDraw(c: Canvas) {
         if (move.length < 4) return
@@ -38,5 +47,9 @@ class OverlayView(ctx: Context) : View(ctx) {
             close()
         }
         c.drawPath(path, head)
+
+        // буква фигуры у начала стрелки
+        val letter = pieceLetter(move.getOrNull(4) ?: ' ')
+        if (letter.isNotEmpty()) c.drawText(letter, x1 - 25f, y1 + 20f, txt)
     }
 }
