@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">ChessMateWhite</string>
+    <string name="acc_desc">Автозапуск стрелки при открытии шахмат</string>
+</resources>
