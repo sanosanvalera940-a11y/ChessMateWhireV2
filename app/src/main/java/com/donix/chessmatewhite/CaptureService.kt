@@ -1,5 +1,8 @@
 package com.donix.chessmatewhite
 
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.app.Service
 import android.content.Context
 import android.content.Intent
@@ -26,6 +29,15 @@ class CaptureService : Service() {
     private var vd: Any? = null
 
     override fun onStartCommand(i: Intent?, f: Int, id: Int): Int {
+        val ch = NotificationChannel("chessmate", "ChessMate", NotificationManager.IMPORTANCE_LOW)
+        (getSystemService(NOTIFICATION_SERVICE) as NotificationManager).createNotificationChannel(ch)
+        val notif = Notification.Builder(this, "chessmate")
+            .setContentTitle("ChessMateWhite")
+            .setContentText("Захват экрана активен")
+            .setSmallIcon(android.R.drawable.ic_menu_view)
+            .build()
+        startForeground(1, notif)
+
         val data = tokenData ?: return START_NOT_STICKY
         val mpm = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
         val mp = mpm.getMediaProjection(tokenCode, data)
