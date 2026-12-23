@@ -13,7 +13,8 @@ class OverlayView(ctx: Context) : View(ctx) {
     }
     private val head = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xCC00FF66.toInt() }
     private val txt = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = 0xFF00FF66.toInt(); textSize = 60f; typeface = Typeface.DEFAULT_BOLD
+        color = 0xFF00FF66.toInt(); textSize = 60f
+        typeface = Typeface.DEFAULT_BOLD
     }
 
     fun setMove(m: String) { move = m; invalidate() }
@@ -48,7 +49,6 @@ class OverlayView(ctx: Context) : View(ctx) {
         }
         c.drawPath(path, head)
 
-        // буква фигуры у начала стрелки
         val letter = pieceLetter(move.getOrNull(4) ?: ' ')
         if (letter.isNotEmpty()) c.drawText(letter, x1 - 25f, y1 + 20f, txt)
     }
